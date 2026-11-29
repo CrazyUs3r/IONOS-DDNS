@@ -3765,6 +3765,7 @@ body.auth-page .dashboard-footer {
    ============================================================================ */
 .page-section[data-section="audit"] {
   display: block;
+  flex: 1 0 auto;
   position: relative;
   width: 100%;
   height: auto;
