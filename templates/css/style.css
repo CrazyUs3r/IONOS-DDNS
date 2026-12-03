@@ -3765,7 +3765,6 @@ body.auth-page .dashboard-footer {
    ============================================================================ */
 .page-section[data-section="audit"] {
   display: block;
-  flex: 1 0 auto;
   position: relative;
   width: 100%;
   height: auto;
@@ -3817,13 +3816,13 @@ body.auth-page .dashboard-footer {
 }
 
 .page-section[data-section="audit"] .audit-log-card-fixed #audit-log-content {
-  display: flex;
-  flex-direction: column;
+  display: block;
   flex: 1;
   min-height: 0;
   height: auto;
   max-height: none;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .page-section[data-section="audit"] .audit-log-card-fixed .audit-table-wrap {
@@ -3955,19 +3954,9 @@ body.auth-page .dashboard-footer {
   .page-section[data-section="audit"] .audit-log-card-fixed #audit-log-content {
     height: auto;
     min-height: 0;
-    max-height: none;
-    overflow: visible;
-  }
-
-  .page-section[data-section="audit"] .audit-log-card-fixed #audit-log-content,
-  .page-section[data-section="audit"] .audit-log-card-fixed #audit-log-content>.audit-table-wrap {
-    height: auto;
-    min-height: 0;
     max-height: 46dvh;
-    overflow-x: auto;
+    overflow-x: hidden;
     overflow-y: auto;
-    padding-bottom: 14px;
-    scroll-padding-bottom: 14px;
   }
 }
 
@@ -4057,6 +4046,50 @@ body.auth-page .dashboard-footer {
 .audit-ip {
   white-space: nowrap;
 }
+
+.audit-entry-row.audit-row-filtered {
+  display: none;
+}
+
+.audit-select-cb:disabled {
+  visibility: hidden;
+}
+
+.audit-entry-row .audit-role {
+  margin: 0 6px 0 -2px;
+  font-size: 0.85em;
+  opacity: 0.55;
+}
+
+.audit-entry-row .audit-method {
+  font-weight: 600;
+}
+
+.audit-entry-row .audit-result {
+  margin: 0 4px;
+}
+
+.audit-entry-row .audit-ip {
+  opacity: 0.6;
+}
+
+.audit-entry-row .audit-select-cb {
+  align-self: flex-start;
+  margin: 3px;
+}
+
+.audit-entry-row .log-copy-btn,
+.audit-entry-row .log-delete-btn {
+  align-self: flex-start;
+}
+
+@media (max-width: 600px) {
+  .audit-entry-row .log-entry-time {
+    flex: 0 0 7em;
+    white-space: normal;
+  }
+}
+
 
 .audit-actions {
   width: 112px;
