@@ -4002,17 +4002,10 @@ function renderAuditEntries(entries, gen = 0) {
 		return;
 	}
 
-	const labels = {
-		time: tr('audit_col_time', 'Zeit'),
-		user: tr('audit_col_user', 'Benutzer'),
-		action: tr('audit_col_action', 'Aktion'),
-		status: tr('audit_col_status', 'Status'),
-		ip: tr('audit_col_ip', 'IP'),
-	};
-
 	const rows = entries.map(entry => {
 		const status = Number(entry.status || 0);
 		const resultClass = status >= 400 ? 'audit-result-error' : 'audit-result-ok';
+		const icon = status >= 500 ? '❌' : status >= 400 ? '⚠️' : '✅';
 		const time = formatAuditTimestamp(entry.timestamp);
 		const actor = entry.actor || '-';
 		const role = entry.role || '';
@@ -4020,33 +4013,33 @@ function renderAuditEntries(entries, gen = 0) {
 		const path = entry.path || '';
 		const ip = entry.ip || '-';
 		const copyText = [time, actor, role, method, path, status, ip].filter(Boolean).join(' ');
-		const actionTitle = [method, path].filter(Boolean).join(' ');
 		const deleteBtn = gen === 0
 			? `<button class="copy-btn log-delete-btn" data-click="deleteAuditEntry(this)" title="${escHtml(tr('delete_entry_title', 'Eintrag löschen'))}">🗑️</button>`
 			: '';
+		// Archiv: unsichtbare Platzhalter-Checkbox, damit die Spalten fluchten 
 		const selectCb = gen === 0
-			? '<input type="checkbox" class="audit-select-cb" data-change="updateAuditSelection()">'
-			: '';
+			? '<input type="checkbox" class="log-select-cb audit-select-cb" data-change="updateAuditSelection()">'
+			: '<input type="checkbox" class="audit-select-cb" disabled>';
 
-		return `<tr class="audit-entry-row" data-audit-id="${escHtml(entry.id || '')}" data-status="${status}" data-copy="${escHtml(copyText)}">
-			<td title="${escHtml(time)}">${escHtml(time)}</td>
-			<td><span class="audit-user-value"><strong>${escHtml(actor)}</strong>${role ? `<small>${escHtml(role)}</small>` : ''}</span></td>
-			<td title="${escHtml(actionTitle)}"><span class="audit-action-value"><code class="audit-method">${escHtml(method)}</code><span class="audit-path">${escHtml(path)}</span></span></td>
-			<td><span class="audit-result ${resultClass}">${escHtml(status || '-')}</span></td>
-			<td><code class="audit-ip">${escHtml(ip)}</code></td>
-			   <td class="audit-actions"><span class="audit-action-buttons">
-				${selectCb}
-				<button class="copy-btn log-copy-btn" data-click="copyAuditEntry(this)" title="${escHtml(tr('copy_title', 'Kopieren'))}">📋</button>
-				${deleteBtn}
-			</span></td>
-		</tr>`;
+		return `<div class="log-entry log-entry-row audit-entry-row" data-audit-id="${escHtml(entry.id || '')}" data-status="${status}" data-copy="${escHtml(copyText)}"> 
+			${selectCb} 
+			<span class="log-entry-icon">${icon}</span> 
+			<span class="log-entry-time">${escHtml(time)}</span> 
+			<div class="log-entry-body"> 
+				<span class="log-entry-domain">${escHtml(actor)}</span>${role ? `<span class="audit-role">(${escHtml(role)})</span>` : ''} 
+				<span class="log-entry-message"><code class="audit-method">${escHtml(method)}</code> ${escHtml(path)} <span class="audit-result ${resultClass}">${escHtml(status || '-')}</span> <code class="audit-ip">${escHtml(ip)}</code></span> 
+			</div> 
+			<button class="copy-btn log-copy-btn" data-click="copyAuditEntry(this)" title="${escHtml(tr('copy_title', 'Kopieren'))}">📋</button> 
+			${deleteBtn}
+		</div>`;
 	}).join('');
 
-	box.innerHTML = `<div class="audit-table-wrap audit-log-scroll"><table class="audit-table">
-		<thead><tr><th>${escHtml(labels.time)}</th><th>${escHtml(labels.user)}</th><th>${escHtml(labels.action)}</th><th>${escHtml(labels.status)}</th><th>${escHtml(labels.ip)}</th><th>${gen === 0 ? '<input type="checkbox" id="auditSelectAll" data-change="toggleAuditSelectAll(this)">' : ''}</th></tr></thead>
- 		<tbody>${rows}</tbody>
-	</table></div>`;
+	const selectAllWrap = document.getElementById('auditSelectAllWrap');
+	if (selectAllWrap) selectAllWrap.style.display = gen === 0 ? '' : 'none';
+
+	box.innerHTML = rows;
 	applyAuditStatusFilter();
+
 }
 
 function copyAuditEntry(button) {
@@ -4133,6 +4126,9 @@ function auditSelectedRows() {
 }
 
 function updateAuditSelection() {
+	const label = document.getElementById('auditSelectAllLabel');
+	if (label) label.textContent = tr('select_all', 'Alle auswählen');
+
 	const boxes = visibleAuditCheckboxes();
 	const selected = boxes.filter(cb => cb.checked).length;
 
