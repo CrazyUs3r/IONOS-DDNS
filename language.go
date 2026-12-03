@@ -320,7 +320,7 @@ func validateTranslationKeys(translations map[string]string) {
 				Level:    LogWarn,
 				Category: logCategoryConfig,
 				Action:   ActionConfig,
-				Message:  fmt.Sprintf("%s: %s", phrases().MissingTranslationKey, key),
+				Message:  fmt.Sprintf("%s: %s", t(phrases().MissingTranslationKey, "Missing translation key: %s"), key),
 			})
 
 			continue

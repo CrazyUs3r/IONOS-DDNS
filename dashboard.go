@@ -6092,25 +6092,31 @@ func writeAuditDNSSection(w io.Writer, isAdmin bool) {
 	_, _ = fmt.Fprintf(w, `<div class="page-section" data-section="audit">
 		<div class="audit-dns-grid">
 			<div class="card audit-log-card audit-log-card-fixed">
-				<div class="card-header card-header--space-between">
-				<span>`+esc(phrases().AuditLogTitle)+` <span class="logs-summary-meta" id="audit-summary-meta"></span></span>
-				<span class="audit-header-actions">
-					<select id="audit-status-filter" class="log-filter-select" data-change="filterAuditStatus(this.value)">
-						<option value="all">`+esc(phrases().FilterAll)+`</option>
-						<option value="err">≥ 400</option>
-						<option value="2xx">2xx</option>
-						<option value="3xx">3xx</option>
-						<option value="4xx">4xx</option>
-						<option value="5xx">5xx</option>
-					</select>
-					<button id="auditDeleteSelectedBtn" class="action-btn topbar-action-btn" data-click="deleteSelectedAudit()" hidden></button>
-					<select id="audit-gen-select" class="log-filter-select" data-change="onAuditGenChange(this.value)" hidden></select>
-					<button class="action-btn topbar-action-btn" data-click="exportAuditAll('txt')" title="`+esc(phrases().AuditExportAllTitle)+`">📦 TXT</button>
-					<button class="action-btn topbar-action-btn" data-click="exportAuditAll('json')" title="`+esc(phrases().AuditExportAllTitle)+`">📦 JSON</button>
-					<button class="action-btn topbar-action-btn" data-click="refreshAuditLog()">`+esc(phrases().AuditRefreshBtn)+`</button>
-				</span>
+				<div class="card-header card-header--flex-wrap"> 
+					<span>`+esc(phrases().AuditLogTitle)+` <span class="logs-summary-meta" id="audit-summary-meta"></span></span> 
+				</div> 
+				<div class="card-content"> 
+					<div class="log-filters"> 
+						<select id="audit-status-filter" class="log-filter-select" data-change="filterAuditStatus(this.value)">
+							<option value="all">`+esc(phrases().FilterAll)+`</option>
+							<option value="err">≥ 400</option>
+							<option value="2xx">2xx</option>
+							<option value="3xx">3xx</option>
+							<option value="4xx">4xx</option>
+							<option value="5xx">5xx</option>
+						</select>
+						<select id="audit-gen-select" class="log-filter-select" data-change="onAuditGenChange(this.value)" hidden></select> 
+						<label class="log-select-all" id="auditSelectAllWrap"> 
+							<input type="checkbox" id="auditSelectAll" data-change="toggleAuditSelectAll(this)"> 
+							<span id="auditSelectAllLabel"></span> 
+						</label> 
+						<button id="auditDeleteSelectedBtn" class="filter-btn filter-btn--danger" data-click="deleteSelectedAudit()" hidden></button> 
+						<button class="filter-btn filter-btn--export" data-click="exportAuditAll('txt')" title="…">📦 TXT</button> 
+						<button class="filter-btn" data-click="exportAuditAll('json')" title="…">📦 JSON</button> 
+						<button class="filter-btn" data-click="refreshAuditLog()">`+esc(phrases().AuditRefreshBtn)+`</button> 
+					</div> 
+					<div id="audit-log-content" class="log-container audit-log-container audit-loading">…AuditLoadingJS…</div> 
 				</div>
-				<div class="card-content"><div id="audit-log-content" class="audit-log-container audit-loading">`+esc(phrases().AuditLoadingJS)+`</div></div>
 			</div>
 			<div class="card card--no-cv dns-propagation-card">
 				<div class="card-header">`+esc(phrases().DNSPropagationTitle)+`</div>

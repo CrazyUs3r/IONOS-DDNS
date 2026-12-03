@@ -567,7 +567,7 @@ func handle2FAConfirm(r *http.Request, currentUser *DashboardUser) totpFlash {
 func handle2FACancel(currentUser *DashboardUser) totpFlash {
 	deleteTOTPPending(currentUser.ID)
 
-	return totpFlash{Message: esc(t(phrases().TotpFlashCancel, "Setup cancelled - 2FA setup cancelled")), Type: flashTypeInfo}
+	return totpFlash{Message: esc(t(phrases().TotpFlashCancel, "Setup canceled - 2FA setup canceled")), Type: flashTypeInfo}
 }
 
 func handle2FADisable(r *http.Request, currentUser *DashboardUser) totpFlash {
@@ -820,98 +820,98 @@ func build2FASettingsFragment(user *DashboardUser, pendingSecret string, hasPend
 	case hasPending:
 		uri := totpProvisioningURI(pendingSecret, user.Username, issuer)
 		mainContent = `
-<p class="totp-help">
-	` + esc(t(phrases().TotpScanQrInstruction, "Scan this QR code with Google Authenticator, Authy, Microsoft Authenticator or any TOTP app, then enter the 6-digit code below to confirm.")) + `
-</p>
-` + qrCodeImgTag(uri) + `
-<details class="totp-uri-details">
-	<summary>` + esc(t(phrases().TotpShowURIManually, "Show URI manually")) + `</summary>
-	<div class="totp-uri-box">` + esc(uri) + `</div>
-</details>
-<form method="POST" action="` + formAction + `" data-totp-form>
-	<input type="hidden" name="action" value="confirm">
-	<div class="auth-field">
-		<label class="auth-label">` + esc(t(phrases().TotpCodeFromAppLabel, "6-digit code from your app")) + `</label>
-		<input class="auth-input totp-code-input" type="text" name="totp_code" inputmode="numeric"
-			pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"
-			placeholder="123456" autofocus required>
-	</div>
-	<button class="auth-btn totp-btn-success" type="submit">
-		` + esc(t(phrases().TotpConfirmActivateButton, "✅ Confirm & Activate 2FA")) + `
-	</button>
-</form>
-<form method="POST" action="` + formAction + `" data-totp-form class="totp-secondary-form">
-	<input type="hidden" name="action" value="generate">
-	<button class="auth-btn totp-btn-muted" type="submit">
-		` + esc(t(phrases().TotpGenerateNewSecretButton, "🔄 Generate new secret")) + `
-	</button>
-</form>
-<form method="POST" action="` + formAction + `" data-totp-form class="totp-secondary-form">
-	<input type="hidden" name="action" value="cancel">
-	<button class="auth-btn totp-btn-muted" type="submit" formnovalidate>
-		` + esc(t(phrases().TotpCancelSetupButton, "❌ Cancel setup")) + `
-	</button>
-</form>`
+		<p class="totp-help">
+			` + esc(t(phrases().TotpScanQrInstruction, "Scan this QR code with Google Authenticator, Authy, Microsoft Authenticator or any TOTP app, then enter the 6-digit code below to confirm.")) + `
+		</p>
+		` + qrCodeImgTag(uri) + `
+		<details class="totp-uri-details">
+			<summary>` + esc(t(phrases().TotpShowURIManually, "Show URI manually")) + `</summary>
+			<div class="totp-uri-box">` + esc(uri) + `</div>
+		</details>
+		<form method="POST" action="` + formAction + `" data-totp-form>
+			<input type="hidden" name="action" value="confirm">
+			<div class="auth-field">
+				<label class="auth-label">` + esc(t(phrases().TotpCodeFromAppLabel, "6-digit code from your app")) + `</label>
+				<input class="auth-input totp-code-input" type="text" name="totp_code" inputmode="numeric"
+					pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"
+					placeholder="123456" autofocus required>
+			</div>
+			<button class="auth-btn totp-btn-success" type="submit">
+				` + esc(t(phrases().TotpConfirmActivateButton, "✅ Confirm & Activate 2FA")) + `
+			</button>
+		</form>
+		<form method="POST" action="` + formAction + `" data-totp-form class="totp-secondary-form">
+			<input type="hidden" name="action" value="generate">
+			<button class="auth-btn totp-btn-muted" type="submit">
+				` + esc(t(phrases().TotpGenerateNewSecretButton, "🔄 Generate new secret")) + `
+			</button>
+		</form>
+		<form method="POST" action="` + formAction + `" data-totp-form class="totp-secondary-form">
+			<input type="hidden" name="action" value="cancel">
+			<button class="auth-btn totp-btn-muted" type="submit" formnovalidate>
+				` + esc(t(phrases().TotpCancelSetupButton, "❌ Cancel setup")) + `
+			</button>
+		</form>`
 
 	case totpEnabledForUser(user):
 		activeSubtitle := fmt.Sprintf(esc(t(phrases().TotpActiveSubtitle, "Your account is protected with TOTP (%s)")), issuer)
 
 		mainContent = `
-<div class="totp-status-box">
-	<span class="totp-status-icon">🔒</span>
-	<div class="totp-status-title totp-status-title--enabled">` + esc(t(phrases().TotpActiveTitle, "Two-factor authentication is active")) + `</div>
-	<div class="totp-status-sub">` + esc(activeSubtitle) + `</div>
-</div>
+		<div class="totp-status-box">
+			<span class="totp-status-icon">🔒</span>
+			<div class="totp-status-title totp-status-title--enabled">` + esc(t(phrases().TotpActiveTitle, "Two-factor authentication is active")) + `</div>
+			<div class="totp-status-sub">` + esc(activeSubtitle) + `</div>
+		</div>
 
-<hr class="totp-separator">
+		<hr class="totp-separator">
 
-<p class="totp-help">
-	` + esc(t(phrases().TotpDisableInstruction, "To disable 2FA, enter a valid code from your authenticator app.")) + `
-</p>
-<form method="POST" action="` + formAction + `" data-totp-form>
-	<input type="hidden" name="action" value="disable">
-	<div class="auth-field">
-		<label class="auth-label">` + esc(t(phrases().TotpCurrentCodeLabel, "Current 6-digit code")) + `</label>
-		<input class="auth-input totp-code-input" type="text" name="totp_code" inputmode="numeric"
-			pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"
-			placeholder="123456" required>
-	</div>
-	<button class="auth-btn totp-btn-danger" type="submit">
-		` + esc(t(phrases().TotpDisableButton, "🔓 Disable 2FA")) + `
-	</button>
-</form>
-<hr class="totp-separator">
-<form method="POST" action="` + formAction + `" data-totp-form>
-	<input type="hidden" name="action" value="generate">
-	<button class="auth-btn totp-btn-muted" type="submit">
-		` + esc(t(phrases().TotpReplaceSecretButton, "🔄 Replace with new secret")) + `
-	</button>
-</form>`
+		<p class="totp-help">
+			` + esc(t(phrases().TotpDisableInstruction, "To disable 2FA, enter a valid code from your authenticator app.")) + `
+		</p>
+		<form method="POST" action="` + formAction + `" data-totp-form>
+			<input type="hidden" name="action" value="disable">
+			<div class="auth-field">
+				<label class="auth-label">` + esc(t(phrases().TotpCurrentCodeLabel, "Current 6-digit code")) + `</label>
+				<input class="auth-input totp-code-input" type="text" name="totp_code" inputmode="numeric"
+					pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"
+					placeholder="123456" required>
+			</div>
+			<button class="auth-btn totp-btn-danger" type="submit">
+				` + esc(t(phrases().TotpDisableButton, "🔓 Disable 2FA")) + `
+			</button>
+		</form>
+		<hr class="totp-separator">
+		<form method="POST" action="` + formAction + `" data-totp-form>
+			<input type="hidden" name="action" value="generate">
+			<button class="auth-btn totp-btn-muted" type="submit">
+				` + esc(t(phrases().TotpReplaceSecretButton, "🔄 Replace with new secret")) + `
+			</button>
+		</form>`
 
 	default:
 		mainContent = `
-<div class="totp-status-box">
-	<span class="totp-status-icon">🔓</span>
-	<div class="totp-status-title">` + esc(t(phrases().TotpInactiveTitle, "Two-factor authentication is not active")) + `</div>
-	<div class="totp-status-sub">` + esc(t(phrases().TotpInactiveSubtitle, "Add an extra layer of security to your account")) + `</div>
-</div>
-<form method="POST" action="` + formAction + `" data-totp-form class="totp-primary-form">
-	<input type="hidden" name="action" value="generate">
-	<button class="auth-btn totp-btn-primary" type="submit">
-		` + esc(t(phrases().TotpSetupButton, "🛡️ Set up 2FA")) + `
-	</button>
-</form>`
+		<div class="totp-status-box">
+			<span class="totp-status-icon">🔓</span>
+			<div class="totp-status-title">` + esc(t(phrases().TotpInactiveTitle, "Two-factor authentication is not active")) + `</div>
+			<div class="totp-status-sub">` + esc(t(phrases().TotpInactiveSubtitle, "Add an extra layer of security to your account")) + `</div>
+		</div>
+		<form method="POST" action="` + formAction + `" data-totp-form class="totp-primary-form">
+			<input type="hidden" name="action" value="generate">
+			<button class="auth-btn totp-btn-primary" type="submit">
+				` + esc(t(phrases().TotpSetupButton, "🛡️ Set up 2FA")) + `
+			</button>
+		</form>`
 	}
 
 	accountMeta := fmt.Sprintf(esc(t(phrases().TotpAccountMeta, "Account: %s · Role: %s")), user.Username, string(user.Role))
 
 	return `
-<div class="totp-settings-inline">
-<div class="auth-logo">🛡️</div>
-<div class="auth-title">` + esc(t(phrases().TotpTitle, "Two-Factor Authentication")) + `</div>
-<div class="auth-sub">` + esc(accountMeta) + `</div>
-	` + flashHTML + mainContent + `
-</div>`
+		<div class="totp-settings-inline">
+		<div class="auth-logo">🛡️</div>
+		<div class="auth-title">` + esc(t(phrases().TotpTitle, "Two-Factor Authentication")) + `</div>
+		<div class="auth-sub">` + esc(accountMeta) + `</div>
+			` + flashHTML + mainContent + `
+	</div>`
 }
 
 func build2FAPage(user *DashboardUser, pendingSecret string, hasPending bool, flash, flashType string, embedded bool) string {
@@ -920,9 +920,9 @@ func build2FAPage(user *DashboardUser, pendingSecret string, hasPending bool, fl
 		return body
 	}
 	body += `
-<div class="totp-page-link-row">
-	<a href="/" class="totp-page-link">` + esc(t(phrases().TotpBackToDashboard, "← Back to Dashboard")) + `</a>
-</div>`
+		<div class="totp-page-link-row">
+			<a href="/" class="totp-page-link">` + esc(t(phrases().TotpBackToDashboard, "← Back to Dashboard")) + `</a>
+		</div>`
 
 	return authPageShell(esc(t(phrases().TotpSettingsPageTitle, "2FA Settings")), body)
 }
@@ -934,24 +934,24 @@ func buildTOTPLoginPage(errMsg string) string {
 	}
 
 	body := `
-<div class="auth-logo">🔑</div>
-<div class="auth-title">` + esc(t(phrases().TotpTitle, "Two-Factor Authentication")) + `</div>
-<div class="auth-sub">` + esc(t(phrases().TotpLoginSubtitle, "Enter the 6-digit code from your authenticator app")) + `</div>
-` + errHTML + `
-<form method="POST" action="/login/totp">
-	<div class="auth-field">
-		<label class="auth-label">` + esc(t(phrases().TotpLoginCodeLabel, "Authentication Code")) + `</label>
-		<input class="auth-input totp-login-code-input" type="text" name="totp_code" inputmode="numeric"
-			pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"
-			placeholder="000000" autofocus required>
-	</div>
-	<button class="auth-btn" type="submit">` + esc(t(phrases().TotpVerifyButton, "🔓 Verify")) + `</button>
-</form>
-<div class="totp-page-link-row totp-page-link-row--compact">
-	<a href="/login" class="totp-page-link">
-		` + esc(t(phrases().TotpBackToLogin, "← Back to login")) + `
-	</a>
-</div>`
+	<div class="auth-logo">🔑</div>
+	<div class="auth-title">` + esc(t(phrases().TotpTitle, "Two-Factor Authentication")) + `</div>
+	<div class="auth-sub">` + esc(t(phrases().TotpLoginSubtitle, "Enter the 6-digit code from your authenticator app")) + `</div>
+	` + errHTML + `
+	<form method="POST" action="/login/totp">
+		<div class="auth-field">
+			<label class="auth-label">` + esc(t(phrases().TotpLoginCodeLabel, "Authentication Code")) + `</label>
+			<input class="auth-input totp-login-code-input" type="text" name="totp_code" inputmode="numeric"
+				pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"
+				placeholder="000000" autofocus required>
+		</div>
+		<button class="auth-btn" type="submit">` + esc(t(phrases().TotpVerifyButton, "🔓 Verify")) + `</button>
+	</form>
+	<div class="totp-page-link-row totp-page-link-row--compact">
+		<a href="/login" class="totp-page-link">
+			` + esc(t(phrases().TotpBackToLogin, "← Back to login")) + `
+		</a>
+	</div>`
 
 	return authPageShell(esc(t(phrases().TotpVerificationPageTitle, "2FA Verification")), body)
 }
