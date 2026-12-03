@@ -1186,7 +1186,7 @@
   "totp_current_code_label": "Current 6-digit code",
   "totp_disable_button": "🔓 Disable 2FA",
   "totp_disable_instruction": "To disable 2FA, enter a valid code from your authenticator app.",
-  "totp_flash_cancel": "Setup cancelled - 2FA setup cancelled",
+  "totp_flash_cancel": "2FA setup canceled",
   "totp_flash_code_invalid": "Code invalid — please try again",
   "totp_flash_disable_invalid": "Invalid code — 2FA cannot be disabled",
   "totp_flash_disabled": "🔓 Two-factor authentication has been disabled",
