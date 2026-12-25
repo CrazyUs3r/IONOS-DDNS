@@ -368,7 +368,7 @@
   "err_cache_read": "Cache konnte nicht gelesen werden",
   "err_cache_unmarshal": "Fehler beim Deserialisieren des Caches",
   "err_cache_write": "Fehler beim Schreiben des Caches",
-  "err_context_cancelled": "Kontext abgebrochen: %w",
+  "err_context_cancelled": "Kontext abgebrochen: ",
   "err_context_error": "Kontext-Fehler",
   "err_domain_cache_refresh": "Domain-Cache-Aktualisierung fehlgeschlagen: %v",
   "err_forbidden": "Zugriff verweigert",

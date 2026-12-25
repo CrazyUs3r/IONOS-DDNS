@@ -368,7 +368,7 @@
   "err_cache_read": "Impossibile leggere la cache",
   "err_cache_unmarshal": "Errore durante la deserializzazione della cache",
   "err_cache_write": "Errore nella scrittura della cache",
-  "err_context_cancelled": "Contesto annullato: %w",
+  "err_context_cancelled": "Contesto annullato: ",
   "err_context_error": "Errore di contesto",
   "err_domain_cache_refresh": "Aggiornamento cache domini fallito: %v",
   "err_forbidden": "Accesso negato",

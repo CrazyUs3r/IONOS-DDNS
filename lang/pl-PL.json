@@ -368,7 +368,7 @@
   "err_cache_read": "Nie udało się odczytać pamięci podręcznej",
   "err_cache_unmarshal": "Błąd podczas deserializacji pamięci podręcznej",
   "err_cache_write": "Błąd zapisu cache",
-  "err_context_cancelled": "Kontekst anulowany: %w",
+  "err_context_cancelled": "Kontekst anulowany: ",
   "err_context_error": "Błąd kontekstu",
   "err_domain_cache_refresh": "Odświeżanie cache domen nie powiodło się: %v",
   "err_forbidden": "Dostęp zabroniony",

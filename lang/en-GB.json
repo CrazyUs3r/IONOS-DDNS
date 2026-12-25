@@ -368,7 +368,7 @@
   "err_cache_read": "Failed to read cache",
   "err_cache_unmarshal": "Error unmarshaling cache",
   "err_cache_write": "Error writing cache",
-  "err_context_cancelled": "Context cancelled: %w",
+  "err_context_cancelled": "Context cancelled: ",
   "err_context_error": "Context error",
   "err_domain_cache_refresh": "Domain cache refresh failed: %v",
   "err_forbidden": "Forbidden",

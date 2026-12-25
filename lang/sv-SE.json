@@ -368,7 +368,7 @@
   "err_cache_read": "Kunna inte läsa cache",
   "err_cache_unmarshal": "Fel vid deserialisering",
   "err_cache_write": "Fel vid skrivning av cache",
-  "err_context_cancelled": "Kontext avbruten: %w",
+  "err_context_cancelled": "Kontext avbruten: ",
   "err_context_error": "Kontextfel",
   "err_domain_cache_refresh": "Uppdatering av domän-cache misslyckades: %v",
   "err_forbidden": "Åtkomst nekad",

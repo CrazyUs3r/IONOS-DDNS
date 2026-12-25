@@ -368,7 +368,7 @@
   "err_cache_read": "Kunne ikke lese fra cache",
   "err_cache_unmarshal": "Feil ved deserialisering",
   "err_cache_write": "Feil ved skriving av buffer",
-  "err_context_cancelled": "Kontekst avbrutt: %w",
+  "err_context_cancelled": "Kontekst avbrutt: ",
   "err_context_error": "Kontekst-feil",
   "err_domain_cache_refresh": "Oppdatering av domenebuffer feilet: %v",
   "err_forbidden": "Tilgang nektet",

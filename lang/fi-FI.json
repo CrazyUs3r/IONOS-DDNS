@@ -368,7 +368,7 @@
   "err_cache_read": "Välimuistia ei voitu lukea",
   "err_cache_unmarshal": "Virhe välimuistin deserialisoinnissa",
   "err_cache_write": "Virhe välimuistia kirjoitettaessa",
-  "err_context_cancelled": "Konteksti peruttu: %w",
+  "err_context_cancelled": "Konteksti peruttu: ",
   "err_context_error": "Kontekstivirhe",
   "err_domain_cache_refresh": "Verkkotunnusvälimuistin päivitys epäonnistui: %v",
   "err_forbidden": "Pääsy evätty",

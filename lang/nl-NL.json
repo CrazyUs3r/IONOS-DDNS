@@ -368,7 +368,7 @@
   "err_cache_read": "Kan cache niet lezen",
   "err_cache_unmarshal": "Fout bij het deserialiseren",
   "err_cache_write": "Fout bij schrijven van cache",
-  "err_context_cancelled": "Context geannuleerd: %w",
+  "err_context_cancelled": "Context geannuleerd: ",
   "err_context_error": "Contextfout",
   "err_domain_cache_refresh": "Domein-cache verversen mislukt: %v",
   "err_forbidden": "Toegang geweigerd",

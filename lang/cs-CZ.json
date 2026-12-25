@@ -368,7 +368,7 @@
   "err_cache_read": "Vyrovnávací paměť nelze přečíst",
   "err_cache_unmarshal": "Chyba při deserializaci vyrovnávací paměti metrik",
   "err_cache_write": "Chyba při zápisu do mezipaměti",
-  "err_context_cancelled": "Kontext byl zrušen: %w",
+  "err_context_cancelled": "Kontext byl zrušen: ",
   "err_context_error": "Chyba kontextu",
   "err_domain_cache_refresh": "Obnovení mezipaměti domén selhalo: %v",
   "err_forbidden": "Přístup odepřen",
