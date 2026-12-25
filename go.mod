@@ -1,6 +1,6 @@
 module github.com/CrazyUs3r/IONOS-DDNS/v2
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/eclipse/paho.mqtt.golang v1.5.2
@@ -14,7 +14,7 @@ require (
 )
 
 require (
-	github.com/boombuler/barcode v1.1.1 // indirect
+	github.com/boombuler/barcode v1.2.0 // indirect
 	github.com/ebitengine/purego v0.11.3 // indirect
 	github.com/go-ole/go-ole v1.3.0 // indirect
 	github.com/lufia/plan9stats v0.0.0-20261101121723-be84dd9509a0 // indirect
@@ -23,5 +23,5 @@ require (
 	github.com/tklauser/numcpus v0.12.0 // indirect
 	github.com/vishvananda/netns v0.0.5 // indirect
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
 )

@@ -1324,7 +1324,7 @@ func handleWS(w http.ResponseWriter, r *http.Request) {
 
 	conn, err := upgrader.Upgrade(w, r, nil)
 	if err != nil {
-		debugLog(logCategoryWebsocket, "", fmt.Sprintf(esc(phrases().WSUpgradeFailed), err))
+		debugLog(logCategoryWebsocket, "", fmt.Sprintf(phrases().WSUpgradeFailed, err))
 
 		return
 	}
@@ -1697,7 +1697,7 @@ func handleAPISaveSystemSettings(w http.ResponseWriter, r *http.Request) {
 	ResetHTTPClient()
 	forceNextUpdate.Store(true)
 
-	debugLog(logCategoryAPI, getClientIP(r), esc(phrases().SettingsSystem))
+	debugLog(logCategoryAPI, getClientIP(r), phrases().SettingsSystem)
 	writeJSON(w, http.StatusOK, map[string]string{"status": "saved"})
 }
 
@@ -1744,7 +1744,7 @@ func handleAPISaveNotifySettings(w http.ResponseWriter, r *http.Request) {
 
 	go initNotifiers(context.WithoutCancel(r.Context()))
 
-	debugLog(logCategoryAPI, getClientIP(r), esc(phrases().SettingsNotify))
+	debugLog(logCategoryAPI, getClientIP(r), phrases().SettingsNotify)
 	writeJSON(w, http.StatusOK, map[string]string{"status": "saved"})
 }
 
@@ -1819,7 +1819,7 @@ func handleAPISaveDomainSettings(w http.ResponseWriter, r *http.Request) {
 		debugLog(logCategoryAPI, getClientIP(r), "IPv64 sync could not be queued")
 	}
 
-	debugLog(logCategoryAPI, getClientIP(r), esc(phrases().SettingsDomains))
+	debugLog(logCategoryAPI, getClientIP(r), phrases().SettingsDomains)
 	writeJSON(w, http.StatusOK, map[string]string{"status": "saved"})
 }
 
@@ -2436,7 +2436,7 @@ func handleAPITrigger(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusUnauthorized, map[string]string{
 			"error": esc(phrases().InvalidOrMissingTriggerToken),
 		})
-		debugLog(logCategoryAPI, clientIP, esc(phrases().TriggerBlockedInvalidToken))
+		debugLog(logCategoryAPI, clientIP, phrases().TriggerBlockedInvalidToken)
 
 		return
 	}
@@ -2445,7 +2445,7 @@ func handleAPITrigger(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusConflict, map[string]string{
 			"error": esc(phrases().TriggerNoDomainsError),
 		})
-		debugLog(logCategoryAPI, clientIP, esc(phrases().TriggerBlockedNoDomainsLog))
+		debugLog(logCategoryAPI, clientIP, phrases().TriggerBlockedNoDomainsLog)
 
 		return
 	}
@@ -2455,7 +2455,7 @@ func handleAPITrigger(w http.ResponseWriter, r *http.Request) {
 			"error":  esc(phrases().UpdateAlreadyInProgressAPI),
 			"status": esc(phrases().TriggerStatusBusy),
 		})
-		debugLog(logCategoryAPI, clientIP, esc(phrases().TriggerBlockedUpdateRunning))
+		debugLog(logCategoryAPI, clientIP, phrases().TriggerBlockedUpdateRunning)
 		broadcastNotification(esc(phrases().UpdateAlreadyRunningNotification), "info")
 
 		return
@@ -2472,7 +2472,7 @@ func handleAPITrigger(w http.ResponseWriter, r *http.Request) {
 			"retry_after_seconds": retryAfter,
 			"remaining":           remaining,
 		})
-		debugLog(logCategoryAPI, clientIP, esc(phrases().TriggerBlockedIPRateLimit))
+		debugLog(logCategoryAPI, clientIP, phrases().TriggerBlockedIPRateLimit)
 		broadcastNotification(esc(phrases().TooManyUpdateRequestsWait), "warning")
 
 		return
@@ -2485,7 +2485,7 @@ func handleAPITrigger(w http.ResponseWriter, r *http.Request) {
 			"error":               esc(phrases().GlobalRateLimitExceeded),
 			"retry_after_seconds": retryAfter,
 		})
-		debugLog(logCategoryAPI, clientIP, esc(phrases().TriggerBlockedGlobalRateLimit))
+		debugLog(logCategoryAPI, clientIP, phrases().TriggerBlockedGlobalRateLimit)
 		broadcastNotification(esc(phrases().RateLimitGlobal), "warning")
 
 		return
@@ -2496,7 +2496,7 @@ func handleAPITrigger(w http.ResponseWriter, r *http.Request) {
 			"error":  esc(phrases().UpdateAlreadyInProgressAPI),
 			"status": esc(phrases().TriggerStatusBusy),
 		})
-		debugLog(logCategoryAPI, clientIP, esc(phrases().TriggerBlockedUpdateRunning))
+		debugLog(logCategoryAPI, clientIP, phrases().TriggerBlockedUpdateRunning)
 		broadcastNotification(esc(phrases().UpdateAlreadyRunningNotification), "info")
 
 		return
@@ -2506,11 +2506,11 @@ func handleAPITrigger(w http.ResponseWriter, r *http.Request) {
 		run: func(ctx context.Context) {
 			if !hasDomainConfig() {
 				updateInProgress.Store(false)
-				debugLog(logCategoryAPI, clientIP, esc(phrases().UpdateAbortedNoDomainsLog))
+				debugLog(logCategoryAPI, clientIP, phrases().UpdateAbortedNoDomainsLog)
 				return
 			}
 
-			debugLog(logCategoryAPI, clientIP, esc(phrases().ManualUpdateTriggeredLog))
+			debugLog(logCategoryAPI, clientIP, phrases().ManualUpdateTriggeredLog)
 			broadcastNotification(esc(phrases().ManualUpdateStartedNotification), "info")
 
 			forceNextUpdate.Store(true)
@@ -2727,7 +2727,7 @@ func streamDomainsJSON(w io.Writer) error {
 	}
 	defer func() {
 		if err := file.Close(); err != nil {
-			debugLog(logCategoryDashboard, "", fmt.Sprintf(esc(phrases().ErrBodyClose)+": %v", err))
+			debugLog(logCategoryDashboard, "", fmt.Sprintf(phrases().ErrBodyClose+": %v", err))
 		}
 	}()
 
@@ -2747,7 +2747,7 @@ func streamLogEntriesJSON(w io.Writer) error {
 	}
 	defer func() {
 		if err := file.Close(); err != nil {
-			debugLog(logCategoryDashboard, "", fmt.Sprintf(esc(phrases().ErrBodyClose)+": %v", err))
+			debugLog(logCategoryDashboard, "", fmt.Sprintf(phrases().ErrBodyClose+": %v", err))
 		}
 	}()
 
@@ -5103,7 +5103,7 @@ func parseBackupRestoreRequest(w http.ResponseWriter, r *http.Request) (backupRe
 	}
 	defer func() {
 		if err := file.Close(); err != nil {
-			debugLog(logCategoryDashboard, "", fmt.Sprintf(esc(t(phrases().ErrBodyClose, "failed to close request body"))+": %v", err))
+			debugLog(logCategoryDashboard, "", fmt.Sprintf(t(phrases().ErrBodyClose, "failed to close request body")+": %v", err))
 		}
 	}()
 
@@ -5483,7 +5483,7 @@ func restoreBackupStatus(backup dashboardBackup) (int, error) {
 	}
 
 	if err := updateDomainsCache(); err != nil {
-		debugLog(logCategoryCache, "", fmt.Sprintf(esc(t(phrases().ErrUpdateDomainsCache, "updateDomainsCache failed: %v")), err))
+		debugLog(logCategoryCache, "", fmt.Sprintf(t(phrases().ErrUpdateDomainsCache, "updateDomainsCache failed: %v"), err))
 	}
 
 	return http.StatusOK, nil

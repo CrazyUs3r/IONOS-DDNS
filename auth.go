@@ -102,7 +102,7 @@ func initAuth(logsDir string) error {
 		log(LogContext{
 			Level:   LogWarn,
 			Action:  ActionConfig,
-			Message: esc(phrases().AuthDisabled),
+			Message: phrases().AuthDisabled,
 		})
 
 		return nil
@@ -125,9 +125,9 @@ func initAuth(logsDir string) error {
 			}
 
 			ip := getLocalIP()
-			titleLine := esc(phrases().SetupRequired)
-			tokenLine := fmt.Sprintf("%s: %s", esc(phrases().SetupTokenLabel), setupToken)
-			urlLine := fmt.Sprintf("%s: http://%s:%s/setup", esc(phrases().SetupOpenURL), ip, cfg.HTTPPort)
+			titleLine := phrases().SetupRequired
+			tokenLine := fmt.Sprintf("%s: %s", phrases().SetupTokenLabel, setupToken)
+			urlLine := fmt.Sprintf("%s: http://%s:%s/setup", phrases().SetupOpenURL, ip, cfg.HTTPPort)
 			width := maxLen(titleLine, tokenLine, urlLine)
 
 			logBoxBorder := func(left, mid, right string) {
@@ -781,7 +781,7 @@ func closeAuditWriterUnsafe() {
 	}
 	if auditFile != nil {
 		if err := auditFile.Close(); err != nil {
-			debugLog(logCategoryDashboard, "", fmt.Sprintf(esc(phrases().ErrBodyClose)+": %v", err))
+			debugLog(logCategoryDashboard, "", fmt.Sprintf(phrases().ErrBodyClose+": %v", err))
 		}
 		auditFile = nil
 	}
@@ -1175,7 +1175,7 @@ func handleLogin(w http.ResponseWriter, r *http.Request) {
 		log(LogContext{
 			Level:   LogWarn,
 			Action:  ActionLoginFail,
-			Message: fmt.Sprintf(esc(phrases().LoginFailedLog), safeAuthLogValue(username), getClientIP(r)),
+			Message: fmt.Sprintf(phrases().LoginFailedLog, safeAuthLogValue(username), getClientIP(r)),
 		})
 	}
 
@@ -1203,7 +1203,7 @@ func handleLogout(w http.ResponseWriter, r *http.Request) {
 		log(LogContext{
 			Level:   LogInfo,
 			Action:  ActionLogout,
-			Message: fmt.Sprintf(esc(phrases().LogoutLog), sess.Username, sess.Role, getClientIP(r)),
+			Message: fmt.Sprintf(phrases().LogoutLog, sess.Username, sess.Role, getClientIP(r)),
 		})
 	}
 	clearSessionCookie(w, r)
@@ -1272,7 +1272,7 @@ func handleSetupPost(w http.ResponseWriter, r *http.Request) (string, bool) {
 	log(LogContext{
 		Level:   LogInfo,
 		Action:  ActionStart,
-		Message: fmt.Sprintf(esc(phrases().FirstAdminCreatedLog), form.username),
+		Message: fmt.Sprintf(phrases().FirstAdminCreatedLog, form.username),
 	})
 
 	sess := sessionStore.Create(&newUser, DefaultSessionMaxAge)
@@ -1420,7 +1420,7 @@ func handleCreateUser(w http.ResponseWriter, r *http.Request, sess *Session) {
 		Level:  LogInfo,
 		Action: ActionConfig,
 		Message: fmt.Sprintf(
-			esc(phrases().UserCreatedLog),
+			phrases().UserCreatedLog,
 			req.Username,
 			req.Role,
 			sess.Username,
@@ -1978,7 +1978,7 @@ func readAuditEntries(path string, limit int) ([]auditEntry, int, string, string
 	}
 	defer func() {
 		if err := file.Close(); err != nil {
-			debugLog(logCategoryDashboard, "", fmt.Sprintf(esc(phrases().ErrBodyClose)+": %v", err))
+			debugLog(logCategoryDashboard, "", fmt.Sprintf(phrases().ErrBodyClose+": %v", err))
 		}
 	}()
 
