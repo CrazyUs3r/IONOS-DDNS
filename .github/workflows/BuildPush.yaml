@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release-Version (z.B. 2.5.15)"
+        description: "Release-Version (z.B. 2.5.16)"
         required: true
-        default: "2.5.15"
+        default: "2.5.16"
 
       prerelease:
         description: "Als Prerelease veröffentlichen?"
@@ -127,7 +127,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
-          go-version: "1.27.4"
+          go-version: "1.27.5"
           cache: true
 
       - name: Install dependencies
