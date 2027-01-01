@@ -376,9 +376,9 @@ const (
 	RetryExponentBase     = 2.0
 	RateLimitRetryDelay   = 60 * time.Second
 	ServerErrorRetryDelay = 30 * time.Second
-	ZoneCacheTTL          = 60 * time.Minute
-	RecordCacheTTL        = 60 * time.Minute
-	ipv64DomainsCacheTTL  = 60 * time.Minute
+	ZoneCacheTTL          = 3 * time.Hour
+	RecordCacheTTL        = 3 * time.Hour
+	ipv64DomainsCacheTTL  = 3 * time.Hour
 	CleanupInterval       = 1 * time.Hour
 )
 

@@ -4082,31 +4082,6 @@ func writeDashboardMetricsCard(
 					</div>
 				</div>
 
-				<!-- USAGE -->
-				<div class="usage-section">
-					<div class="usage-header">
-						<span class="usage-limit-label">
-							`+esc(phrases().HourlyLimitEst)+`
-						</span>
-
-						<span id="mUsage" class="usage-count">
-							%v / %v `+esc(phrases().RequestsLabel)+`
-						</span>
-					</div>
-
-					<div class="usage-track">
-						<div
-							id="mUsageBar"
-							class="usage-bar"
-							style="--usage-width:%v%%;--usage-color:%s;">
-						</div>
-					</div>
-
-					<div class="usage-hint">
-						`+esc(phrases().UsageLast60Min)+`
-					</div>
-				</div>
-
 				<!-- BOTTOM GRID -->
 				<div class="metrics-bottom-grid">
 
@@ -4199,12 +4174,6 @@ func writeDashboardMetricsCard(
 		stats["p50_latency"],
 		stats["p85_latency"],
 		stats["p99_latency"],
-
-		stats["usage_count"],
-		stats["hourly_limit"],
-
-		stats["usage_percent"],
-		stats["usage_color"],
 
 		stats["daily_get"],
 		stats["daily_post"],

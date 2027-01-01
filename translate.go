@@ -11,7 +11,7 @@ type Phrases struct {
 	DashboardTitle, StatusOk, StatusErr, LastUpdate, InfraHeading, NavDashboard           string
 	ServiceStarted, DashboardStarted, ServerError, SystemEvents                           string
 	PanicLoadingLanguage, TryingLoadLanguage, JSONParseError, LanguageLoaded              string
-	MissingTranslationKey, HourlyLimitEst, RequestsLabel, UsageLast60Min, AutoSaved       string
+	MissingTranslationKey, AutoSaved                                                      string
 	MaxAPIRetries, MaxConcurrent, Interval, EmptyTranslationValue                         string
 	Password, LoginButton, MetricNoProviderActivity                                       string
 	DebugLogTitle, DebugLogLive, DebugFilterPlaceholder, LoginHint, LoginTitle            string
@@ -479,7 +479,7 @@ type Phrases struct {
 	LogDirCreateFailed, DomainCacheUpdateFailed, MetricCacheUpdateFailed, SchedulerIntervalChanged         string
 	WebSocketHubStarted, SchedulerShutdownActive, SchedulerIntervalReached, SchedulerPreviousUpdateRunning string
 	ShutdownSignalReceived, WaitingForRunningUpdates, AllUpdatesFinished, WaitForUpdatesTimeout            string
-	WaitingForLogQueue, Providers, LogExportAllTitle, AuditExportAllTitle                                  string
+	WaitingForLogQueue, Providers, LogExportAllTitle                                                       string
 
 	// TOTP
 	TotpSettingsPageTitle, TotpVerificationPageTitle, TotpTitle, TotpAccountMeta                             string
