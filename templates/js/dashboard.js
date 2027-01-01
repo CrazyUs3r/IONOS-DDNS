@@ -1348,14 +1348,6 @@ function applyMetricsFields(m) {
 	setMetricText('mP50', m.p50_latency);
 	setMetricText('mP85', m.p85_latency);
 	setMetricText('mP99', m.p99_latency);
-
-	const bar = document.getElementById('mUsageBar');
-	if (bar) {
-		const p = (m.usage_percent != null) ? Number(m.usage_percent) : 0;
-		bar.style.width = String(isFinite(p) ? p : 0) + "%";
-		if (m.usage_color) bar.style.background = m.usage_color;
-	}
-
 	setMetricText('mDailyGET', m.daily_get);
 	setMetricText('mDailyPOST', m.daily_post);
 	setMetricText('mDailyPUT', m.daily_put);
