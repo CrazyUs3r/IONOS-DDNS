@@ -2661,52 +2661,6 @@ body.auth-page .dashboard-footer {
 }
 
 /* ============================================================================
-   METRICS CARD – usage bar
-   ============================================================================ */
-.usage-bar {
-  width: var(--usage-width, 0%);
-  height: 100%;
-  background: var(--usage-color, var(--success));
-  transition: width 0.5s ease;
-}
-
-.usage-section {
-  margin-top: 20px;
-}
-
-.usage-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 0.7rem;
-  color: #94a3b8;
-  margin-bottom: 6px;
-}
-
-.usage-limit-label {
-  letter-spacing: 0.04em;
-}
-
-.usage-count {
-  font-weight: 600;
-  color: var(--text);
-}
-
-.usage-track {
-  width: 100%;
-  background: #334155;
-  height: 8px;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.usage-hint {
-  font-size: 0.65rem;
-  color: #64748b;
-  margin-top: 6px;
-}
-
-/* ============================================================================
    METRICS CARD – http methods grid
    ============================================================================ */
 .http-methods-box {
