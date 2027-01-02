@@ -4819,10 +4819,18 @@ func writeDashboardFooter(w http.ResponseWriter) {
 }
 
 func appFooterHTML() string {
+	year := time.Now().Year()
+	yearRange := "2026"
+	if year > 2026 {
+		yearRange = fmt.Sprintf("2026 - %d", year)
+	}
+
+	format := strings.Replace(phrases().FooterMadeWithByFormat, "%d", "%s", 1)
+
 	return `
 <footer class="dashboard-footer dashboard-footer--positioned">
 	<div>
-		<span>` + esc(fmt.Sprintf(esc(phrases().FooterMadeWithByFormat), time.Now().Year())) + `</span>
+		<span>` + esc(fmt.Sprintf(format, yearRange)) + `</span>
 		<span class="dashboard-footer-sep">|</span>
 		<a href="https://github.com/CrazyUs3r/IONOS-DDNS"
 		   target="_blank"
