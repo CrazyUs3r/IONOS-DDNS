@@ -6,7 +6,7 @@ require (
 	github.com/eclipse/paho.mqtt.golang v1.5.2
 	github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4
 	github.com/pquerna/otp v1.5.0
-	github.com/shirou/gopsutil/v4 v4.26.11
+	github.com/shirou/gopsutil/v4 v4.26.12
 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
 	github.com/vishvananda/netlink v1.3.1
 	golang.org/x/sync v0.25.0
